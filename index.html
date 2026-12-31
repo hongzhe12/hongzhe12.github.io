@@ -2,7 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>2026马年新年快乐！万事如意！</title>
+    <script>
+      if (new URLSearchParams(location.search).has("embed"))
+        document.documentElement.classList.add("embed");
+    </script>
+    <title>2027羊年新年快乐！万事如意！</title>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, user-scalable=no"
@@ -124,6 +128,11 @@
         pointer-events: none;
         letter-spacing: 0.12em;
         z-index: 3;
+      }
+      .embed .greeting,
+      .embed #controls,
+      .embed #menu {
+        display: none;
       }
       @media (min-width: 800px) {
         #controls {
@@ -276,7 +285,7 @@
     <div class="container">
       <div id="loading-init">Loading...</div>
       <div id="stage-container" class="remove">
-        <div class="greeting">2026马年新年快乐！</div>
+        <div class="greeting">2027羊年新年快乐！</div>
         <div id="canvas-container">
           <canvas id="trails-canvas"></canvas>
           <canvas id="main-canvas"></canvas>

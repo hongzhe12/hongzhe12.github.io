@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030303" />
+    <meta name="description" content="一起倒数，迎接 2027 羊年。" />
+    <title>2027 新年倒计时</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7f0dd;
+        --gold: #f4c86a;
+        --muted: rgba(247, 240, 221, 0.64);
+        --line: rgba(247, 240, 221, 0.24);
+        --black: #030303;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--black);
+      }
+
+      body {
+        overflow-x: hidden;
+        color: var(--ink);
+        font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+
+      .fireworks,
+      .veil {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .fireworks {
+        z-index: 0;
+        border: 0;
+        opacity: 0.86;
+        pointer-events: none;
+      }
+
+      .veil {
+        z-index: 1;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, rgba(3, 3, 3, 0.97) 0%, rgba(3, 3, 3, 0.9) 34%, rgba(3, 3, 3, 0.5) 68%, rgba(3, 3, 3, 0.18) 100%),
+          linear-gradient(0deg, rgba(3, 3, 3, 0.9) 0%, rgba(3, 3, 3, 0.08) 44%, transparent 72%);
+      }
+
+      main {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        width: min(100%, 1480px);
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: clamp(24px, 4vw, 64px) clamp(22px, 6vw, 96px) clamp(24px, 4vw, 56px);
+      }
+
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .zodiac {
+        color: var(--gold);
+      }
+
+      .content {
+        width: min(100%, 1100px);
+        margin: auto 0;
+        padding: clamp(52px, 9vh, 112px) 0 clamp(48px, 7vh, 88px);
+      }
+
+      h1 {
+        max-width: 960px;
+        margin: 0 0 clamp(42px, 7vh, 74px);
+        font-family: "Songti SC", STSong, SimSun, serif;
+        font-size: clamp(2.4rem, 5.6vw, 5.8rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+        text-shadow: 0 2px 28px rgba(0, 0, 0, 0.9);
+      }
+
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(10px, 3.8vw, 56px);
+        max-width: 1050px;
+      }
+
+      .unit {
+        min-width: 0;
+        padding-top: clamp(12px, 1.6vw, 22px);
+        border-top: 1px solid var(--line);
+      }
+
+      .value {
+        display: block;
+        font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+        font-size: clamp(2.7rem, 8.4vw, 7.6rem);
+        font-weight: 300;
+        font-variant-numeric: tabular-nums;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.92);
+      }
+
+      .unit:last-child .value {
+        color: var(--gold);
+      }
+
+      .unit-label {
+        display: block;
+        margin-top: clamp(16px, 2vw, 26px);
+        color: var(--muted);
+        font-size: clamp(0.68rem, 1.1vw, 0.9rem);
+        letter-spacing: 0.28em;
+      }
+
+      .target {
+        margin: clamp(34px, 5vh, 52px) 0 0;
+        color: var(--muted);
+        font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+        font-size: clamp(0.72rem, 1.25vw, 0.92rem);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      footer {
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .home-link {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        gap: 0.8em;
+        padding: 0.65em 1em;
+        border: 1px solid rgba(244, 200, 106, 0.68);
+        color: var(--gold);
+        font-size: 0.86rem;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: none;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      .home-link:hover {
+        background: var(--gold);
+        color: var(--black);
+      }
+
+      .home-link:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      .home-link span {
+        transition: transform 180ms ease;
+      }
+
+      .home-link:hover span {
+        transform: translateX(4px);
+      }
+
+      .arrived h1,
+      .arrived .unit:last-child .value {
+        color: var(--gold);
+      }
+
+      @media (max-width: 640px) {
+        .fireworks {
+          opacity: 0.58;
+        }
+
+        .veil {
+          background:
+            linear-gradient(180deg, rgba(3, 3, 3, 0.86), rgba(3, 3, 3, 0.56) 38%, rgba(3, 3, 3, 0.9)),
+            linear-gradient(90deg, rgba(3, 3, 3, 0.94), rgba(3, 3, 3, 0.28));
+        }
+
+        header,
+        footer {
+          font-size: 0.64rem;
+          letter-spacing: 0.16em;
+        }
+
+        .content {
+          padding: 44px 0 36px;
+        }
+
+        h1 {
+          margin-bottom: 40px;
+          font-size: clamp(2.15rem, 10vw, 3.6rem);
+        }
+
+        .countdown {
+          gap: 10px;
+        }
+
+        .value {
+          font-size: clamp(2.15rem, 12.5vw, 4.5rem);
+          letter-spacing: -0.08em;
+        }
+
+        .unit-label {
+          margin-top: 14px;
+          letter-spacing: 0.18em;
+        }
+
+        footer {
+          align-items: flex-end;
+        }
+
+        .home-link {
+          padding: 0.6em 0.8em;
+          font-size: 0.78rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-link,
+        .home-link span {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <iframe class="fireworks" src="../index.html?embed" title="烟花背景" tabindex="-1" aria-hidden="true"></iframe>
+    <div class="veil" aria-hidden="true"></div>
+
+    <main>
+      <header>
+        <span>倒计时 / 2027</span>
+        <span class="zodiac">丁未 · 羊年</span>
+      </header>
+
+      <section class="content" aria-labelledby="lead">
+        <h1 id="lead">距离 2027 还有</h1>
+
+        <div class="countdown" role="group" aria-label="距离 2027 年 1 月 1 日">
+          <div class="unit">
+            <span id="days" class="value">00</span>
+            <span class="unit-label">天</span>
+          </div>
+          <div class="unit">
+            <span id="hours" class="value">00</span>
+            <span class="unit-label">时</span>
+          </div>
+          <div class="unit">
+            <span id="minutes" class="value">00</span>
+            <span class="unit-label">分</span>
+          </div>
+          <div class="unit">
+            <span id="seconds" class="value">00</span>
+            <span class="unit-label">秒</span>
+          </div>
+        </div>
+
+        <p class="target">北京时间 · 2027.01.01 · 00:00:00</p>
+      </section>
+
+      <footer>
+        <span id="farewell">Farewell / 2026</span>
+        <a id="fireworks-link" class="home-link" href="../">
+          进入烟花页 <span aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+
+    <script>
+      const target = new Date("2027-01-01T00:00:00+08:00");
+      const fields = ["days", "hours", "minutes", "seconds"];
+      const nodes = Object.fromEntries(fields.map((id) => [id, document.getElementById(id)]));
+      let timer;
+
+      function updateCountdown() {
+        let remaining = target.getTime() - Date.now();
+
+        if (remaining <= 0) {
+          fields.forEach((id) => (nodes[id].textContent = "00"));
+          document.body.classList.add("arrived");
+          document.getElementById("lead").textContent = "2027 新年快乐";
+          document.getElementById("farewell").textContent = "Welcome / 2027";
+          document.getElementById("fireworks-link").firstChild.textContent = "点燃新年烟花 ";
+          document.title = "2027 新年快乐！";
+          clearInterval(timer);
+          return;
+        }
+
+        let total = Math.ceil(remaining / 1000);
+        const values = [
+          Math.floor(total / 86400),
+          Math.floor((total % 86400) / 3600),
+          Math.floor((total % 3600) / 60),
+          total % 60,
+        ];
+        fields.forEach((id, index) => {
+          nodes[id].textContent = String(values[index]).padStart(2, "0");
+        });
+      }
+
+      updateCountdown();
+      if (!document.body.classList.contains("arrived")) {
+        timer = setInterval(updateCountdown, 1000);
+      }
+    </script>
+  </body>
+</html>
